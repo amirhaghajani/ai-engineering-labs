@@ -1,7 +1,6 @@
-
 # AI Engineering Labs
 
-A practical learning repository documenting my journey into AI Backend and Agent Engineering.
+A practical learning repository documenting my journey into AI Backend and Agent Engineering through hands-on projects and engineering experiments.
 
 ## Goals
 
@@ -13,23 +12,23 @@ A practical learning repository documenting my journey into AI Backend and Agent
 
 ## Learning Structure
 
-| Module | Topics |
-|---|---|
-| 01 | Python Backend |
-| 02 | FastAPI |
-| 03 | Database Engineering |
-| 04 | LLM Engineering |
-| 05 | Agent Engineering |
-| 06 | LangGraph |
-| 07 | RAG |
-| 08 | Evaluation |
-| 09 | MCP |
-| 10 | Reliability |
-| 11 | Production Engineering |
+| Module | Topics | Progress |
+|---|---|---|
+| [01](01_python_backend/README.md) | Python Backend | Planned |
+| [02](02_fastapi/README.md) | FastAPI | Planned |
+| [03](03_database/README.md) | Database Engineering | Planned |
+| [04](04_llm_engineering/README.md) | LLM Engineering | Planned |
+| [05](05_agent_engineering/README.md) | Agent Engineering | In Progress |
+| [06](06_langgraph/README.md) | LangGraph | Planned |
+| [07](07_rag/README.md) | RAG | Planned |
+| [08](08_evaluation/README.md) | Evaluation | Planned |
+| [09](09_mcp/README.md) | MCP | Planned |
+| [10](10_reliability/README.md) | Reliability | Planned |
+| [11](11_production/README.md) | Production Engineering | Planned |
 
 ## Practical Projects
 
-Each project contains:
+Each project focuses on:
 
 - A real engineering problem
 - A working implementation
@@ -48,4 +47,4 @@ One shared Python virtual environment is used across the repository.
 
 ## Progress
 
-Projects are numbered and developed incrementally.
+Projects are numbered and developed incrementally. Each module has its own README documenting its projects, implementation details, and lessons learned.

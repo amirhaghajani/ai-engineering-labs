@@ -1,5 +1,6 @@
+# 01 — Durable Research Agent
 
-# 01 - Durable Research Agent
+[← Back to Agent Engineering](../README.md)
 
 ## Problem
 
@@ -13,73 +14,97 @@ When restarted, it should recover its previous progress and continue instead of 
 
 ## Objective
 
-Build a Python application that supports persistent workflow execution and recovery.
+Build a Python application that supports persistent workflow execution, state management, and recovery from failures.
 
-## Learning Objectives
+## Architecture
 
-1. Agent lifecycle
-2. Task and step modeling
-3. Database persistence
-4. SQLAlchemy
-5. State management
-6. Crash recovery
-7. Retry mechanisms
-8. Idempotency
-9. Automated testing
+The initial implementation uses three main components:
 
-## Initial Architecture
+- **Task:** Represents the overall user request and its execution status.
+- **TaskStep:** Represents an individual step in the workflow, including its status and result.
+- **Database:** Stores tasks, steps, execution states, timestamps, and results.
 
-- Task: Represents the overall user request.
-- TaskStep: Represents an individual execution step.
-- Database: Stores execution state and results.
-- Agent: Coordinates workflow execution.
+A runner coordinates the sequential execution of task steps.
 
-## Implementation Roadmap
+## Implementation
 
-### Phase 1 - Data Modeling
-- Create Task model.
-- Create TaskStep model.
-- Define relationships and statuses.
+### Phase 1 — Data Modeling
 
-### Phase 2 - Persistence
-- Configure SQLite.
-- Save tasks and steps.
-- Persist execution results.
+- [x] Create the Task model.
+- [x] Create the TaskStep model.
+- [x] Define one-to-many relationships.
+- [x] Define execution statuses.
 
-### Phase 3 - Execution
-- Execute steps sequentially.
-- Update execution statuses.
-- Save results after completion.
+### Phase 2 — Persistence
 
-### Phase 4 - Crash Recovery
-- Simulate application crashes.
-- Restart the application.
-- Recover unfinished steps.
-- Avoid repeating completed steps.
+- [x] Configure SQLite with SQLAlchemy.
+- [x] Persist tasks and steps.
+- [x] Save execution results.
+- [x] Persist state changes independently.
 
-### Phase 5 - Testing
-- Test normal execution.
-- Test failure scenarios.
-- Test application restart.
-- Verify recovery behavior.
+### Phase 3 — Execution
+
+- [x] Execute steps sequentially.
+- [x] Update execution statuses.
+- [x] Save results after completion.
+- [x] Skip previously completed steps.
+
+### Phase 4 — Crash Recovery
+
+- [x] Simulate execution interruption.
+- [x] Restart the application.
+- [x] Recover unfinished steps.
+- [x] Avoid repeating completed steps.
+- [x] Persist step and task failures.
+
+### Phase 5 — Testing
+
+- [x] Test normal execution.
+- [x] Test failure scenarios.
+- [x] Test application restart.
+- [x] Verify recovery behavior.
+
+## Concepts Learned
+
+- SQLAlchemy ORM and relationships
+- Database sessions and transactions
+- Persistent workflow state
+- Sequential execution
+- Durable execution
+- Crash recovery
+- Failure propagation
+- Materialized state
 
 ## Technology
 
-- Python
+- Python 3.12+
+- uv
 - SQLAlchemy
 - SQLite
 - pytest
 
 ## Current Status
 
-Not started.
+**Core implementation completed.**
+
+The application can execute a multi-step workflow, persist progress, recover after interruption, skip completed steps, and record failures.
+
+## Known Limitations
+
+- Failed steps do not yet have an explicit retry mechanism.
+- Idempotency is not implemented.
+- Unexpected process termination can leave a step in the `running` state.
+- Execution is sequential; parallel execution is not supported.
+- The workflow uses simulated operations rather than real LLM calls.
 
 ## Future Improvements
 
+- Explicit retry policies and maximum attempts
+- Idempotent step execution
+- Recovery of interrupted `running` steps
+- Automated tests with pytest
 - Real LLM integration
 - Tool calling
-- PostgreSQL
-- Retry policies
-- Idempotency
-- LangGraph
-- Observability
+- PostgreSQL support
+- Observability and execution tracing
+- Exploring LangGraph integration
